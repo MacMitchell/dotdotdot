@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b312q1c5xgedg"]
+
+[ext_resource type="Script" uid="uid://sseerhkunoyq" path="res://scenes/hurt_box/hurt_box.gd" id="1_umbug"]
+
+[node name="HurtBox" type="Area2D"]
+script = ExtResource("1_umbug")

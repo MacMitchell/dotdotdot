@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://cf3jfei26ms1x"]
+
+[ext_resource type="PackedScene" uid="uid://bu6q1vu3mnxbp" path="res://scenes/entity/enemy/enemy.tscn" id="1_goiyr"]
+[ext_resource type="Script" uid="uid://cia40aoqp0p7f" path="res://scenes/navigation_helper/basicRunAwayNav/basic_run_away_nav.gd" id="2_c5wxx"]
+[ext_resource type="Script" uid="uid://tk113v2nw54d" path="res://scenes/entity/enemy/mechFamily/bigengineer/big_engineer.gd" id="2_r20wi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r20wi"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c5wxx"]
+size = Vector2(64, 64)
+
+[sub_resource type="Gradient" id="Gradient_c5wxx"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r20wi"]
+gradient = SubResource("Gradient_c5wxx")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c5wxx"]
+radius = 444.6302
+
+[node name="BigEngineer" instance=ExtResource("1_goiyr")]
+collision_layer = 0
+script = ExtResource("2_r20wi")
+safe_distance = 1000.0
+max_health = 1.0
+
+[node name="MovementCollisionShape" parent="." index="0"]
+shape = SubResource("RectangleShape2D_r20wi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="0"]
+shape = SubResource("RectangleShape2D_c5wxx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="4"]
+texture = SubResource("GradientTexture2D_r20wi")
+
+[node name="Label" type="Label" parent="Sprite2D" index="0"]
+offset_left = -20.0
+offset_top = -18.0
+offset_right = 20.0
+offset_bottom = 5.0
+text = "BigE"
+
+[node name="BuildTimer" type="Timer" parent="." index="5"]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="DetectRange" type="Area2D" parent="." index="6"]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectRange" index="0"]
+shape = SubResource("CircleShape2D_c5wxx")
+
+[node name="NavAgent" type="Node2D" parent="." index="7"]
+script = ExtResource("2_c5wxx")
+metadata/_custom_type_script = "uid://cia40aoqp0p7f"
+
+[connection signal="timeout" from="BuildTimer" to="." method="_on_build_timer_timeout"]
+[connection signal="body_entered" from="DetectRange" to="." method="_on_detect_range_body_entered"]

@@ -1,0 +1,134 @@
+[gd_scene load_steps=11 format=3 uid="uid://c12hmbw6foe5b"]
+
+[ext_resource type="PackedScene" uid="uid://ch2753qax0drk" path="res://scenes/weapon/weapon.tscn" id="1_skjy1"]
+[ext_resource type="Script" uid="uid://cvbs7ub6tpc68" path="res://scenes/weapon/slash/slash.gd" id="2_cse7w"]
+
+[sub_resource type="Animation" id="Animation_4at6b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("attack_visiual:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("attack_warning:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_cse7w"]
+resource_name = "attack"
+length = 1.5
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HurtBox")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1, 1.06667),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [true],
+"method": &"activate"
+}, {
+"args": [false],
+"method": &"activate"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("attack_visiual:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1, 1.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("attack_warning:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4at6b"]
+_data = {
+&"RESET": SubResource("Animation_4at6b"),
+&"attack": SubResource("Animation_cse7w")
+}
+
+[sub_resource type="Gradient" id="Gradient_uehsr"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.8156863, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cse7w"]
+gradient = SubResource("Gradient_uehsr")
+width = 150
+height = 300
+
+[sub_resource type="Gradient" id="Gradient_cse7w"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.6784314, 0.54509807, 0.11764706, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4at6b"]
+gradient = SubResource("Gradient_cse7w")
+width = 150
+height = 300
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cse7w"]
+size = Vector2(150, 300)
+
+[node name="Slash" instance=ExtResource("1_skjy1")]
+script = ExtResource("2_cse7w")
+damage = 3.0
+weapon_name = "Slash"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="1"]
+libraries = {
+&"": SubResource("AnimationLibrary_4at6b")
+}
+
+[node name="attack_visiual" type="Sprite2D" parent="." index="2"]
+visible = false
+position = Vector2(100, 0)
+texture = SubResource("GradientTexture2D_cse7w")
+
+[node name="attack_warning" type="Sprite2D" parent="." index="3"]
+visible = false
+position = Vector2(100, 0)
+texture = SubResource("GradientTexture2D_4at6b")
+
+[node name="HurtBox" parent="." index="4"]
+collision_layer = 0
+collision_mask = 0
+damage = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" index="0"]
+position = Vector2(100, 0)
+shape = SubResource("RectangleShape2D_cse7w")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://dl8ap82hay2t4"]
+
+[ext_resource type="Script" uid="uid://yic1sk6q562r" path="res://scenes/interactable/interactable.gd" id="1_g88tj"]
+
+[sub_resource type="Gradient" id="Gradient_g88tj"]
+offsets = PackedFloat32Array(0.88)
+colors = PackedColorArray(0.21030799, 0.25777647, 0.0921896, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4b5tc"]
+gradient = SubResource("Gradient_g88tj")
+width = 50
+height = 50
+
+[node name="Interactable" type="Area2D"]
+collision_layer = 512
+collision_mask = 0
+script = ExtResource("1_g88tj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_4b5tc")

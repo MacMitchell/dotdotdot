@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://bv6aw86xkst1n"]
+
+[ext_resource type="Script" uid="uid://djqkygcirdkko" path="res://scenes/building/building.gd" id="1_n7feu"]
+
+[node name="Building" type="CharacterBody2D"]
+collision_mask = 0
+script = ExtResource("1_n7feu")
+team = 1
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

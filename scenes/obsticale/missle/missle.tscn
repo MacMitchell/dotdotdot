@@ -1,0 +1,141 @@
+[gd_scene load_steps=11 format=3 uid="uid://cf2op7eaw5t1e"]
+
+[ext_resource type="Script" uid="uid://b37n0ahaoxf7h" path="res://scenes/obsticale/missle/missle.gd" id="1_qxudj"]
+[ext_resource type="Script" uid="uid://sseerhkunoyq" path="res://scenes/hurt_box/hurt_box.gd" id="2_7klga"]
+
+[sub_resource type="Gradient" id="Gradient_hden7"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.026666667, 0.47333333)
+colors = PackedColorArray(0.654902, 0.58431375, 0.16078432, 1, 0.6784314, 0.6784314, 0.6784314, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qnolh"]
+gradient = SubResource("Gradient_hden7")
+width = 500
+height = 500
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_txsc6"]
+offsets = PackedFloat32Array(0.45333335, 0.6933333)
+colors = PackedColorArray(0.9764706, 0.34901962, 0.40392157, 1, 0.8980392, 0.5529412, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_swc0e"]
+gradient = SubResource("Gradient_txsc6")
+width = 500
+height = 500
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ahxgt"]
+radius = 163.88411
+
+[sub_resource type="Animation" id="Animation_7klga"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Attack:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_qxudj"]
+resource_name = "attack"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Attack:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Warning:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HurtBox")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [true],
+"method": &"activate"
+}, {
+"args": [false],
+"method": &"activate"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"delete"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hden7"]
+_data = {
+&"RESET": SubResource("Animation_7klga"),
+&"attack": SubResource("Animation_qxudj")
+}
+
+[node name="Missle" type="Node2D"]
+script = ExtResource("1_qxudj")
+damage = 10.0
+
+[node name="Warning" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_qnolh")
+
+[node name="Attack" type="Sprite2D" parent="."]
+visible = false
+texture = SubResource("GradientTexture2D_swc0e")
+
+[node name="LaunchTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="HurtBox" type="Area2D" parent="."]
+process_mode = 4
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("2_7klga")
+metadata/_custom_type_script = "uid://sseerhkunoyq"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CircleShape2D_ahxgt")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_hden7")
+}
+
+[connection signal="timeout" from="LaunchTimer" to="." method="_on_launch_timer_timeout"]

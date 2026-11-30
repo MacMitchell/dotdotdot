@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://ch2753qax0drk"]
+
+[ext_resource type="Script" uid="uid://c5eigulwrbi4e" path="res://scenes/weapon/weapon.gd" id="1_l3xq3"]
+[ext_resource type="Script" uid="uid://sseerhkunoyq" path="res://scenes/hurt_box/hurt_box.gd" id="2_jej8l"]
+
+[node name="Weapon" type="Node2D"]
+script = ExtResource("1_l3xq3")
+
+[node name="cooldownTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="HurtBox" type="Area2D" parent="."]
+process_mode = 4
+script = ExtResource("2_jej8l")
+metadata/_custom_type_script = "uid://sseerhkunoyq"
+
+[connection signal="timeout" from="cooldownTimer" to="." method="_on_cooldown_timer_timeout"]

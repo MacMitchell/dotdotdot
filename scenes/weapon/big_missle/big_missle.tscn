@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cmc5hntvnrv1k"]
+
+[ext_resource type="PackedScene" uid="uid://ch2753qax0drk" path="res://scenes/weapon/weapon.tscn" id="1_nfnwj"]
+[ext_resource type="Script" uid="uid://cbocon13hu8wg" path="res://scenes/weapon/big_missle/big_missle.gd" id="2_mnoxc"]
+
+[node name="BigMissle" instance=ExtResource("1_nfnwj")]
+script = ExtResource("2_mnoxc")
+launch_time = 1.0
+cooldown = 2.0
+weapon_name = "Big Missle"

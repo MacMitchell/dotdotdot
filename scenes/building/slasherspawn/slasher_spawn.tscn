@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=3 uid="uid://csyym10w4qqx6"]
+
+[ext_resource type="PackedScene" uid="uid://bv6aw86xkst1n" path="res://scenes/building/building.tscn" id="1_414c6"]
+[ext_resource type="Script" uid="uid://bnlfk7mpdvjt3" path="res://scenes/building/slasherspawn/slasher_spawn.gd" id="2_jr26d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_414c6"]
+size = Vector2(131, 139)
+
+[sub_resource type="Gradient" id="Gradient_414c6"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0.129412, 0.211765, 0.788235)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jr26d"]
+gradient = SubResource("Gradient_414c6")
+width = 200
+height = 200
+
+[node name="SlasherSpawn" instance=ExtResource("1_414c6")]
+position = Vector2(100, 100)
+script = ExtResource("2_jr26d")
+grid_width = 2
+grid_height = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0"]
+visible = false
+shape = SubResource("RectangleShape2D_414c6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1"]
+texture = SubResource("GradientTexture2D_jr26d")
+
+[node name="Label" type="Label" parent="Sprite2D" index="0"]
+offset_left = -28.0
+offset_top = -15.0
+offset_right = 28.0
+offset_bottom = 8.0
+text = "slasher"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." index="2"]
+position = Vector2(-1.5, -2.5)
+shape = SubResource("RectangleShape2D_414c6")
+debug_color = Color(0.9708107, 0, 0.4554196, 0.41960785)
+
+[node name="SpawnTimer" type="Timer" parent="." index="3"]
+wait_time = 4.0
+autostart = true
+
+[node name="MarkerRotation" type="Node2D" parent="." index="4"]
+
+[node name="SpawnMarker" type="Marker2D" parent="MarkerRotation" index="0"]
+position = Vector2(0, 163)
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." index="5"]
+radius = 149.69
+vertices = PackedVector2Array(-100, -100, 100, -100, 100, 100, -100, 100)
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

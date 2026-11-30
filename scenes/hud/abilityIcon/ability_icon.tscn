@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3 uid="uid://dv4nnx3tkln18"]
+
+[ext_resource type="Script" uid="uid://gx6welsnu7pa" path="res://scenes/hud/abilityIcon/ability_icon.gd" id="1_fr568"]
+
+[sub_resource type="Gradient" id="Gradient_cj8bk"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0.5568628, 0.85490197, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fr568"]
+gradient = SubResource("Gradient_cj8bk")
+width = 50
+height = 50
+
+[sub_resource type="Gradient" id="Gradient_fr568"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0.30980393)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dy86e"]
+gradient = SubResource("Gradient_fr568")
+
+[node name="AbilityIcon" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_fr568")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("GradientTexture2D_fr568")
+
+[node name="CoolDownBar" type="TextureProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 5
+texture_progress = SubResource("GradientTexture2D_dy86e")

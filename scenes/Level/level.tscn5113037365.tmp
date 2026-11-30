@@ -1,0 +1,33 @@
+[gd_scene load_steps=8 format=4 uid="uid://opy258t5jkob"]
+
+[ext_resource type="TileSet" uid="uid://c27qq30ndg5bs" path="res://resources/tilesets/basic_floor_tile.tres" id="1_8eyg5"]
+[ext_resource type="Script" uid="uid://dhr4nu6jicev7" path="res://scenes/Level/level.gd" id="1_676nv"]
+[ext_resource type="PackedScene" uid="uid://u1vw04182ylg" path="res://scenes/entity/player/player.tscn" id="3_vlvsn"]
+[ext_resource type="PackedScene" uid="uid://csyym10w4qqx6" path="res://scenes/building/slasherspawn/slasher_spawn.tscn" id="5_qc5ae"]
+[ext_resource type="PackedScene" uid="uid://5u2ouwbjmj47" path="res://scenes/objectmaker/object_maker.tscn" id="6_muh7g"]
+[ext_resource type="PackedScene" uid="uid://dldg3cfs6f7ec" path="res://scenes/entity/enemy/slasher/slasher.tscn" id="6_phtcg"]
+[ext_resource type="PackedScene" uid="uid://dwc13blb7gd30" path="res://scenes/base/base.tscn" id="6_qc5ae"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_676nv")
+
+[node name="Floor" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAIAAAAAAAAAAAAAAAIAAAAAAAAAAAD//wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wEAAAAAAAAAAAD+/wAAAAAAAAAAAAD/////AAAAAAAAAAD///7/AAAAAAAAAAAAAP7/AAAAAAAAAAAAAP//AAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAD//wEAAAAAAAAAAAD//wAAAAAAAAAAAAACAAAAAAAAAAAAAAABAP//AAAAAAAAAAABAP7/AAAAAAAAAAACAP7/AAAAAAAAAAACAP//AAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAA=")
+tile_set = ExtResource("1_8eyg5")
+
+[node name="Walls" type="TileMapLayer" parent="."]
+tile_set = ExtResource("1_8eyg5")
+
+[node name="Base" parent="." instance=ExtResource("6_qc5ae")]
+size = null
+
+[node name="SlasherSpawn" parent="." instance=ExtResource("5_qc5ae")]
+position = Vector2(106, 143)
+
+[node name="Player" parent="." instance=ExtResource("3_vlvsn")]
+position = Vector2(-257, -205)
+
+[node name="ObjectMaker" parent="." instance=ExtResource("6_muh7g")]
+
+[node name="Slasher2" parent="." instance=ExtResource("6_phtcg")]
+position = Vector2(594, 427)

@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://u1vw04182ylg"]
+
+[ext_resource type="PackedScene" uid="uid://c3phg5d0l7au8" path="res://scenes/entity/entity.tscn" id="1_xg5q3"]
+[ext_resource type="Script" uid="uid://d4dcbwyp8v43s" path="res://scenes/entity/player/player.gd" id="2_ypewr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypewr"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eefhw"]
+size = Vector2(64, 64)
+
+[sub_resource type="Gradient" id="Gradient_ypewr"]
+offsets = PackedFloat32Array(0.701299)
+colors = PackedColorArray(0.2, 1, 0.14902, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eefhw"]
+gradient = SubResource("Gradient_ypewr")
+fill_from = Vector2(1, 0)
+fill_to = Vector2(0, 0)
+
+[node name="Player" instance=ExtResource("1_xg5q3")]
+collision_layer = 256
+motion_mode = 1
+script = ExtResource("2_ypewr")
+max_health = 2.0
+
+[node name="MovementCollisionShape" parent="." index="0"]
+shape = SubResource("RectangleShape2D_ypewr")
+
+[node name="HitBox" parent="." index="1"]
+collision_layer = 580
+collision_mask = 528
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="0"]
+shape = SubResource("RectangleShape2D_eefhw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="2"]
+texture = SubResource("GradientTexture2D_eefhw")
+
+[node name="Camera2D" type="Camera2D" parent="." index="3"]
+zoom = Vector2(0.7, 0.7)

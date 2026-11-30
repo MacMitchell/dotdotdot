@@ -1,0 +1,77 @@
+[gd_scene load_steps=4 format=3 uid="uid://g31c3aveqloa"]
+
+[ext_resource type="PackedScene" uid="uid://dv4nnx3tkln18" path="res://scenes/hud/abilityIcon/ability_icon.tscn" id="1_48c2t"]
+[ext_resource type="Script" uid="uid://cismfksd1aqou" path="res://scenes/hud/hud.gd" id="1_cgeww"]
+[ext_resource type="PackedScene" uid="uid://mwvuqb4ebrka" path="res://scenes/hud/AbilitySelectNode/ability_select_node.tscn" id="2_c45xl"]
+
+[node name="hud" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_cgeww")
+
+[node name="MainMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Ability Margin" type="MarginContainer" parent="MainMargin"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMargin/Ability Margin"]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="SelectLayout" type="HBoxContainer" parent="MainMargin/Ability Margin/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="AbilitySelectNode" parent="MainMargin/Ability Margin/VBoxContainer/SelectLayout" instance=ExtResource("2_c45xl")]
+layout_mode = 2
+
+[node name="AbilitySelectNode2" parent="MainMargin/Ability Margin/VBoxContainer/SelectLayout" instance=ExtResource("2_c45xl")]
+layout_mode = 2
+
+[node name="AbilitySelectNode3" parent="MainMargin/Ability Margin/VBoxContainer/SelectLayout" instance=ExtResource("2_c45xl")]
+layout_mode = 2
+
+[node name="AbilitySelectNode4" parent="MainMargin/Ability Margin/VBoxContainer/SelectLayout" instance=ExtResource("2_c45xl")]
+layout_mode = 2
+
+[node name="AbilityLayout" type="HBoxContainer" parent="MainMargin/Ability Margin/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="AbilityIcon" parent="MainMargin/Ability Margin/VBoxContainer/AbilityLayout" instance=ExtResource("1_48c2t")]
+layout_mode = 2
+my_slot = -1
+
+[node name="AbilityIcon2" parent="MainMargin/Ability Margin/VBoxContainer/AbilityLayout" instance=ExtResource("1_48c2t")]
+layout_mode = 2
+my_slot = 0
+
+[node name="AbilityIcon3" parent="MainMargin/Ability Margin/VBoxContainer/AbilityLayout" instance=ExtResource("1_48c2t")]
+layout_mode = 2
+my_slot = 1
+
+[node name="AbilityIcon4" parent="MainMargin/Ability Margin/VBoxContainer/AbilityLayout" instance=ExtResource("1_48c2t")]
+layout_mode = 2
+my_slot = 2

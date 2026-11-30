@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3 uid="uid://dtih4rdm2mitb"]
+
+[ext_resource type="PackedScene" uid="uid://bu6q1vu3mnxbp" path="res://scenes/entity/enemy/enemy.tscn" id="1_n13tk"]
+[ext_resource type="Script" uid="uid://dcctiq3afq7sp" path="res://scenes/entity/enemy/turret/turret.gd" id="2_iyck7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iyck7"]
+size = Vector2(94, 42)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_30wm8"]
+radius = 64.00781
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iyck7"]
+radius = 629.0286
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n13tk"]
+height = 42
+
+[node name="Turret" instance=ExtResource("1_n13tk")]
+collision_layer = 0
+script = ExtResource("2_iyck7")
+angular_speed = 1.5707963267948966
+detect_range = 630.0
+max_health = 10.0
+speed = 0.0
+
+[node name="MovementCollisionShape" parent="." index="0"]
+position = Vector2(15, 0)
+shape = SubResource("RectangleShape2D_iyck7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="0"]
+shape = SubResource("CircleShape2D_30wm8")
+
+[node name="AttackNotifier" parent="." index="3"]
+position = Vector2(0, -79)
+
+[node name="DetectArea" type="Area2D" parent="." index="4"]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectArea" index="0"]
+shape = SubResource("CircleShape2D_iyck7")
+
+[node name="RotationPoint" type="Node2D" parent="." index="5"]
+
+[node name="Sprite2D" type="Sprite2D" parent="RotationPoint" index="0"]
+position = Vector2(15, 0)
+scale = Vector2(1.46875, 1)
+texture = SubResource("GradientTexture2D_n13tk")
+
+[node name="Label" type="Label" parent="RotationPoint/Sprite2D" index="0"]
+offset_left = -19.74468
+offset_top = -12.0
+offset_right = 20.25532
+offset_bottom = 11.0
+text = "Turr"
+
+[connection signal="body_entered" from="DetectArea" to="." method="_on_area_2d_body_entered"]

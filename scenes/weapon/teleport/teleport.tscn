@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://q1p78vyw5uxg"]
+
+[ext_resource type="PackedScene" uid="uid://ch2753qax0drk" path="res://scenes/weapon/weapon.tscn" id="1_84xx6"]
+[ext_resource type="Script" uid="uid://bm8hn3jwxy7f6" path="res://scenes/weapon/teleport/teleport.gd" id="2_8if6s"]
+
+[node name="Teleport" instance=ExtResource("1_84xx6")]
+script = ExtResource("2_8if6s")

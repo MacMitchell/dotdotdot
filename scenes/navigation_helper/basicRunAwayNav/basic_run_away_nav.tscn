@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://bbxck2opeo2pc"]
+
+[ext_resource type="PackedScene" uid="uid://d0myrmised43f" path="res://scenes/navigation_helper/navigation_helper.tscn" id="1_dhq3n"]
+[ext_resource type="Script" uid="uid://cia40aoqp0p7f" path="res://scenes/navigation_helper/basicRunAwayNav/basic_run_away_nav.gd" id="2_254t2"]
+
+[node name="BasicRunAwayNav" instance=ExtResource("1_dhq3n")]
+script = ExtResource("2_254t2")

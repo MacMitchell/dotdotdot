@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwc13blb7gd30"]
+
+[ext_resource type="TileSet" uid="uid://c27qq30ndg5bs" path="res://resources/tilesets/basic_floor_tile.tres" id="1_yoymw"]
+[ext_resource type="Script" uid="uid://ccslutdsl6dvx" path="res://scenes/base/base.gd" id="2_ccqok"]
+
+[node name="Base" type="TileMapLayer"]
+tile_set = ExtResource("1_yoymw")
+script = ExtResource("2_ccqok")
+size = 8

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3phg5d0l7au8"]
+
+[ext_resource type="Script" uid="uid://dgaos3o655k2t" path="res://scenes/entity/entity.gd" id="1_t6or0"]
+[ext_resource type="PackedScene" uid="uid://d3y47d3or8dxx" path="res://scenes/weapon_holder/weapon_holder.tscn" id="2_l1e1h"]
+
+[node name="Entity" type="CharacterBody2D"]
+script = ExtResource("1_t6or0")
+
+[node name="MovementCollisionShape" type="CollisionShape2D" parent="."]
+debug_color = Color(0.634687, 0.408087, 0.857637, 0.42)
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="WeaponHolder" parent="." instance=ExtResource("2_l1e1h")]
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]

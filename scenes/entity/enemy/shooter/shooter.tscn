@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://btw80gsbindrq"]
+
+[ext_resource type="PackedScene" uid="uid://bu6q1vu3mnxbp" path="res://scenes/entity/enemy/enemy.tscn" id="1_bcorl"]
+[ext_resource type="Script" uid="uid://d2qyoysl31ydd" path="res://scenes/entity/enemy/shooter/shooter.gd" id="2_7e74o"]
+[ext_resource type="Script" uid="uid://b2jtai1e2t6gh" path="res://scenes/navigation_helper/navigation_helper.gd" id="3_5lkq8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgijs"]
+size = Vector2(64, 63)
+
+[sub_resource type="Gradient" id="Gradient_bh3jf"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8o4xt"]
+gradient = SubResource("Gradient_bh3jf")
+
+[node name="Shooter" instance=ExtResource("1_bcorl")]
+script = ExtResource("2_7e74o")
+attack_range = 1000.0
+max_health = 1.0
+speed = 50.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="0"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_vgijs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="3"]
+texture = SubResource("GradientTexture2D_8o4xt")
+
+[node name="Label" type="Label" parent="Sprite2D" index="0"]
+offset_left = -26.0
+offset_top = -18.0
+offset_right = 19.0
+offset_bottom = 5.0
+text = "Shoot"
+
+[node name="ShootTimer" type="Timer" parent="." index="4"]
+
+[node name="NavigationHelper" type="Node2D" parent="." index="5"]
+script = ExtResource("3_5lkq8")
+metadata/_custom_type_script = "uid://b2jtai1e2t6gh"
+
+[node name="AttackNotifier" parent="." index="6"]
+position = Vector2(0, -60)

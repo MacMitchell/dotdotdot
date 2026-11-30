@@ -1,0 +1,90 @@
+[gd_scene load_steps=9 format=3 uid="uid://bvhjkkiu2dclv"]
+
+[ext_resource type="PackedScene" uid="uid://q1p78vyw5uxg" path="res://scenes/weapon/teleport/teleport.tscn" id="1_0r3y1"]
+[ext_resource type="Script" uid="uid://blkxxjppx47xn" path="res://scenes/weapon/teleport/teleport_attack/teleport_attack.gd" id="2_j4s4e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7qfsd"]
+radius = 278.7185
+
+[sub_resource type="Animation" id="Animation_7qfsd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_j4s4e"]
+resource_name = "attack"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HurtBox")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"attack"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7qfsd"]
+_data = {
+&"RESET": SubResource("Animation_7qfsd"),
+&"attack": SubResource("Animation_j4s4e")
+}
+
+[sub_resource type="Gradient" id="Gradient_wry6c"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.64)
+colors = PackedColorArray(0.6117647, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tojcb"]
+gradient = SubResource("Gradient_wry6c")
+width = 300
+height = 300
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="TeleportAttack" instance=ExtResource("1_0r3y1")]
+script = ExtResource("2_j4s4e")
+weapon_name = "Teleport Attack"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" index="0"]
+shape = SubResource("CircleShape2D_7qfsd")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2"]
+libraries = {
+&"": SubResource("AnimationLibrary_7qfsd")
+}
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="3"]
+visible = false
+scale = Vector2(2.04, 2.04)
+texture = SubResource("GradientTexture2D_tojcb")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

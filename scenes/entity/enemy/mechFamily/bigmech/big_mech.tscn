@@ -1,0 +1,74 @@
+[gd_scene load_steps=10 format=3 uid="uid://b6uet2lec8r7f"]
+
+[ext_resource type="PackedScene" uid="uid://bu6q1vu3mnxbp" path="res://scenes/entity/enemy/enemy.tscn" id="1_3s3p7"]
+[ext_resource type="Script" uid="uid://b36l0x0u8uiv2" path="res://scenes/entity/enemy/mechFamily/bigmech/big_mech.gd" id="2_npqru"]
+[ext_resource type="PackedScene" uid="uid://4df4y74lakae" path="res://scenes/navigation_helper/detect_and_attack_nav/detect_and_attack_nav.tscn" id="3_fo5jh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3s3p7"]
+size = Vector2(200, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npqru"]
+size = Vector2(200, 200)
+
+[sub_resource type="Gradient" id="Gradient_npqru"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fo5jh"]
+gradient = SubResource("Gradient_npqru")
+width = 200
+height = 200
+
+[sub_resource type="LabelSettings" id="LabelSettings_awo4e"]
+font_size = 48
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_awo4e"]
+radius = 1500.0
+
+[node name="BigMech" instance=ExtResource("1_3s3p7")]
+script = ExtResource("2_npqru")
+detection_range = 1500.0
+sprat_range = 600.0
+stomp_range = 300.0
+max_health = 25.0
+speed = 100.0
+
+[node name="MovementCollisionShape" parent="." index="0"]
+shape = SubResource("RectangleShape2D_3s3p7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="0"]
+shape = SubResource("RectangleShape2D_npqru")
+
+[node name="visuals" type="Sprite2D" parent="." index="4"]
+texture = SubResource("GradientTexture2D_fo5jh")
+
+[node name="Label" type="Label" parent="visuals" index="0"]
+offset_left = -78.0
+offset_top = -37.0
+offset_right = 80.0
+offset_bottom = 30.0
+text = "BMech"
+label_settings = SubResource("LabelSettings_awo4e")
+
+[node name="DetectAndAttackNav" parent="." index="5" instance=ExtResource("3_fo5jh")]
+
+[node name="MissleTimer" type="Timer" parent="." index="6"]
+wait_time = 10.0
+
+[node name="StompTimer" type="Timer" parent="." index="7"]
+wait_time = 3.0
+
+[node name="SprayTimer" type="Timer" parent="." index="8"]
+wait_time = 5.0
+
+[node name="DetectRange" type="Area2D" parent="." index="9"]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectRange" index="0"]
+shape = SubResource("CircleShape2D_awo4e")
+
+[connection signal="timeout" from="MissleTimer" to="." method="_on_missle_timer_timeout"]
+[connection signal="timeout" from="StompTimer" to="." method="_on_stomp_timer_timeout"]
+[connection signal="timeout" from="SprayTimer" to="." method="_on_spray_timer_timeout"]
+[connection signal="body_entered" from="DetectRange" to="." method="_on_detect_range_body_entered"]

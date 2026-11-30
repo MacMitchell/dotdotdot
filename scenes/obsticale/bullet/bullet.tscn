@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://c81w6qqsca77"]
+
+[ext_resource type="Script" uid="uid://dukqqk5jy7h8l" path="res://scenes/obsticale/bullet/bullet.gd" id="1_d5lpg"]
+[ext_resource type="Texture2D" uid="uid://nbwwxm2ut28v" path="res://assets/effects/enemy_bullet.png" id="2_w314m"]
+[ext_resource type="Texture2D" uid="uid://nm68gs5b3wlk" path="res://assets/effects/player_bullet.png" id="3_o61fr"]
+[ext_resource type="Script" uid="uid://sseerhkunoyq" path="res://scenes/hurt_box/hurt_box.gd" id="3_w314m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vulbf"]
+radius = 25.0799
+
+[node name="Bullet" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_d5lpg")
+
+[node name="EnemySprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_w314m")
+
+[node name="PlayerSprite" type="Sprite2D" parent="."]
+texture = ExtResource("3_o61fr")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 0
+script = ExtResource("3_w314m")
+metadata/_custom_type_script = "uid://sseerhkunoyq"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CircleShape2D_vulbf")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://4df4y74lakae"]
+
+[ext_resource type="PackedScene" uid="uid://d0myrmised43f" path="res://scenes/navigation_helper/navigation_helper.tscn" id="1_36ndr"]
+[ext_resource type="Script" uid="uid://bvfdcr80p0wvl" path="res://scenes/navigation_helper/detect_and_attack_nav/detect_and_attack_nav.gd" id="2_sw7xs"]
+
+[node name="DetectAndAttackNav" instance=ExtResource("1_36ndr")]
+script = ExtResource("2_sw7xs")

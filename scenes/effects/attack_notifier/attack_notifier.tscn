@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://5qqkf7i3ibas"]
+
+[ext_resource type="Texture2D" uid="uid://dwsimeghgiur" path="res://assets/effects/attackNot.png" id="1_gd4ug"]
+
+[node name="AttackNotifier" type="Sprite2D"]
+texture = ExtResource("1_gd4ug")

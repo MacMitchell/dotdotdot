@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bu6q1vu3mnxbp"]
+
+[ext_resource type="PackedScene" uid="uid://c3phg5d0l7au8" path="res://scenes/entity/entity.tscn" id="1_85lri"]
+[ext_resource type="Script" uid="uid://c2efblwhijugj" path="res://scenes/entity/enemy/enemy.gd" id="2_0mm2l"]
+[ext_resource type="PackedScene" uid="uid://5qqkf7i3ibas" path="res://scenes/effects/attack_notifier/attack_notifier.tscn" id="3_kc5l0"]
+
+[node name="Enemy" instance=ExtResource("1_85lri")]
+script = ExtResource("2_0mm2l")
+
+[node name="HitBox" parent="." index="1"]
+collision_layer = 136
+collision_mask = 32
+
+[node name="WeaponHolder" parent="." index="2"]
+team = 1
+
+[node name="AttackNotifier" parent="." index="3" instance=ExtResource("3_kc5l0")]
+visible = false

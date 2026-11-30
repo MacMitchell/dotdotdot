@@ -1,0 +1,62 @@
+[gd_scene load_steps=10 format=3 uid="uid://dldg3cfs6f7ec"]
+
+[ext_resource type="PackedScene" uid="uid://bu6q1vu3mnxbp" path="res://scenes/entity/enemy/enemy.tscn" id="1_yhbgr"]
+[ext_resource type="Script" uid="uid://bj3q8naudosko" path="res://scenes/entity/enemy/slasher/slasher.gd" id="2_y261d"]
+[ext_resource type="PackedScene" uid="uid://b7sbidxxmy0yl" path="res://scenes/navigation_helper/detect_and_attack_nav/DetectAttackAndRetreat/detect_attack_and_retreat.tscn" id="3_lde2k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y261d"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_60u0i"]
+size = Vector2(64, 64)
+
+[sub_resource type="Gradient" id="Gradient_vh86u"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.0901961, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_keda8"]
+gradient = SubResource("Gradient_vh86u")
+metadata/_snap_enabled = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r4w1m"]
+radius = 73.0069
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gk0gh"]
+radius = 1000.0
+
+[node name="Slasher2" instance=ExtResource("1_yhbgr")]
+collision_layer = 0
+script = ExtResource("2_y261d")
+max_health = 5.0
+speed = 250.0
+
+[node name="MovementCollisionShape" parent="." index="0"]
+shape = SubResource("RectangleShape2D_y261d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="0"]
+shape = SubResource("RectangleShape2D_60u0i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="3"]
+texture = SubResource("GradientTexture2D_keda8")
+
+[node name="HitRange" type="Area2D" parent="." index="4"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitRange" index="0"]
+shape = SubResource("CircleShape2D_r4w1m")
+
+[node name="AttackNotifier" parent="." index="5"]
+position = Vector2(0, -56)
+
+[node name="DetectAttackAndRetreat" parent="." index="6" instance=ExtResource("3_lde2k")]
+
+[node name="DetectionRange" type="Area2D" parent="." index="7"]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionRange" index="0"]
+shape = SubResource("CircleShape2D_gk0gh")
+
+[connection signal="area_entered" from="HitRange" to="." method="_on_hit_range_area_entered"]
+[connection signal="body_entered" from="DetectionRange" to="." method="_on_detection_range_body_entered"]

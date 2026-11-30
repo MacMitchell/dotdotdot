@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://og1n46ag6pg5"]
+
+[ext_resource type="PackedScene" uid="uid://ch2753qax0drk" path="res://scenes/weapon/weapon.tscn" id="1_8vpw3"]
+[ext_resource type="Script" uid="uid://cs2fhxrdcghm1" path="res://scenes/weapon/simple_shoot/simple_shoot.gd" id="2_hbyjb"]
+
+[node name="Simple_shoot" instance=ExtResource("1_8vpw3")]
+script = ExtResource("2_hbyjb")
+bullet_speed = 5000.0
+weapon_name = "Simple Shoot"

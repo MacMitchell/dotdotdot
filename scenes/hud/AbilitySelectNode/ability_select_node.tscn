@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://mwvuqb4ebrka"]
+
+[ext_resource type="Script" uid="uid://867u462bhl6t" path="res://scenes/hud/AbilitySelectNode/ability_select_node.gd" id="1_t0hlv"]
+
+[sub_resource type="Gradient" id="Gradient_3n8r1"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0.5254902, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t0hlv"]
+gradient = SubResource("Gradient_3n8r1")
+fill = 2
+repeat = 2
+
+[node name="AbilitySelectNode" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_t0hlv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -45.5
+offset_right = 32.0
+offset_bottom = 45.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "name"
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer"]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_t0hlv")

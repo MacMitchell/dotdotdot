@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://dsykxw4hfep15"]
+
+[ext_resource type="PackedScene" uid="uid://bu6q1vu3mnxbp" path="res://scenes/entity/enemy/enemy.tscn" id="1_3kvnk"]
+[ext_resource type="Script" uid="uid://ckohfmk4w618m" path="res://scenes/entity/enemy/turretBuilder/turret_builder.gd" id="2_fbsjk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbsjk"]
+size = Vector2(63, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yl2gr"]
+size = Vector2(64, 64)
+
+[sub_resource type="Gradient" id="Gradient_fbsjk"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yl2gr"]
+gradient = SubResource("Gradient_fbsjk")
+
+[node name="TurretBuilder" instance=ExtResource("1_3kvnk")]
+script = ExtResource("2_fbsjk")
+build_distance = 100.0
+build_time = 5.0
+max_health = 10.0
+speed = 100.0
+
+[node name="MovementCollisionShape" parent="." index="0"]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_fbsjk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" index="0"]
+shape = SubResource("RectangleShape2D_yl2gr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="4"]
+texture = SubResource("GradientTexture2D_yl2gr")
+
+[node name="Label" type="Label" parent="Sprite2D" index="0"]
+offset_left = -25.0
+offset_top = -17.0
+offset_right = 24.0
+offset_bottom = 6.0
+text = "TBuild"
+
+[node name="BuildTimer" type="Timer" parent="." index="5"]
+wait_time = 5.0
