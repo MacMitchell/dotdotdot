@@ -42,8 +42,14 @@ func destory()->void:
 func die()->void:
 	destory()
 
+func take_damage(damage:float)->void:
+	_health -= damage
+	if _health <= 0:
+			die()
+
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group(Constants.HURT_BOX_GROUP):
-		_health -= area.get_damage(self)
-		if _health <= 0:
-			die()
+		take_damage(area.get_damage(self))
+		#_health -= area.get_damage(self)
+		#if _health <= 0:
+		#	die()

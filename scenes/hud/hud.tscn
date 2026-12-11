@@ -1,8 +1,26 @@
-[gd_scene load_steps=4 format=3 uid="uid://g31c3aveqloa"]
+[gd_scene load_steps=8 format=3 uid="uid://g31c3aveqloa"]
 
 [ext_resource type="PackedScene" uid="uid://dv4nnx3tkln18" path="res://scenes/hud/abilityIcon/ability_icon.tscn" id="1_48c2t"]
 [ext_resource type="Script" uid="uid://cismfksd1aqou" path="res://scenes/hud/hud.gd" id="1_cgeww"]
 [ext_resource type="PackedScene" uid="uid://mwvuqb4ebrka" path="res://scenes/hud/AbilitySelectNode/ability_select_node.tscn" id="2_c45xl"]
+
+[sub_resource type="Gradient" id="Gradient_c45xl"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.30470708, 0.30470708, 0.304707, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0bx4p"]
+gradient = SubResource("Gradient_c45xl")
+width = 400
+height = 30
+
+[sub_resource type="Gradient" id="Gradient_mgtrf"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.80784315, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v7mo4"]
+gradient = SubResource("Gradient_mgtrf")
+width = 400
+height = 30
 
 [node name="hud" type="Control"]
 layout_mode = 3
@@ -42,6 +60,8 @@ theme_override_constants/separation = 100
 [node name="SelectLayout" type="HBoxContainer" parent="MainMargin/Ability Margin/VBoxContainer"]
 visible = false
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
 theme_override_constants/separation = 100
 
 [node name="AbilitySelectNode" parent="MainMargin/Ability Margin/VBoxContainer/SelectLayout" instance=ExtResource("2_c45xl")]
@@ -58,6 +78,8 @@ layout_mode = 2
 
 [node name="AbilityLayout" type="HBoxContainer" parent="MainMargin/Ability Margin/VBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
 theme_override_constants/separation = 100
 
 [node name="AbilityIcon" parent="MainMargin/Ability Margin/VBoxContainer/AbilityLayout" instance=ExtResource("1_48c2t")]
@@ -75,3 +97,9 @@ my_slot = 1
 [node name="AbilityIcon4" parent="MainMargin/Ability Margin/VBoxContainer/AbilityLayout" instance=ExtResource("1_48c2t")]
 layout_mode = 2
 my_slot = 2
+
+[node name="HealthBar" type="TextureProgressBar" parent="MainMargin/Ability Margin/VBoxContainer"]
+layout_mode = 2
+value = 100.0
+texture_under = SubResource("GradientTexture2D_0bx4p")
+texture_progress = SubResource("GradientTexture2D_v7mo4")

@@ -4,7 +4,7 @@ extends Node
 signal player_weapon_equip(weapon:Weapon, slot:int)
 signal player_select_ability_slot(weapon:Weapon)
 signal player_weapon_buff_pickup(weapon_buff:WeaponBuff)
-
+signal player_health_change(updated_health:float, max_health:float)
 
 #spawn signals
 signal spawn_slasher(pos:Vector2)
@@ -42,6 +42,10 @@ func emit_player_select_ability_slot(weapon:Weapon)->void:
 
 func emit_player_weapon_buff_pickup(weapon_buff: WeaponBuff)->void:
 	player_weapon_buff_pickup.emit(weapon_buff)
+	
+func emit_player_health_change(updated_health:float, max_health:float)->void:
+	player_health_change.emit(updated_health, max_health)
+	
 	
 func emit_spawn_slasher(pos:Vector2)->void:
 	spawn_slasher.emit(pos)

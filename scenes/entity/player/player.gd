@@ -14,7 +14,6 @@ const WEAPON_BUFF = preload("uid://bpc0gvu72ib3a")
 const SPEED = 300.0
 
 var _level = null
-var _adding_attack_mode: bool = false
 
 
 func get_input_direction()->Vector2:
@@ -52,7 +51,11 @@ func set_weapons()->void:
 	var test_teleport = TELEPORT_ATTACK.instantiate()
 	equip_weapon(test_teleport,2)
 
+func take_damage(damage:float)->void:
+	super.take_damage(damage)
+	Signalub.emit_player_health_change(_health,max_health)
 
+#used in the interactable for weapon pickup
 func weapon_change(new_weapon:Weapon, old_weapon:Weapon, slot:int)->void:
 	Signalub.emit_player_weapon_equip(new_weapon,slot)
 
