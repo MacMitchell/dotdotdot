@@ -13,8 +13,10 @@ const PLAYER_BULLET = preload("res://assets/effects/player_bullet.png")
 
 var _direction:Vector2 = Vector2(50,-50)
 
+var _damage_function:Callable   = func(target:Node): return damage
+
 func _ready() -> void:
-	hurt_box.damage = damage
+	hurt_box._damage_function = _damage_function
 	hurt_box.team = team
 	hurt_box.set_masks()
 	hurt_box.deleting_masks()
@@ -29,12 +31,12 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 
-func setup(team_in:Constants.TEAMS, pos :Vector2, dir: Vector2, speed:float,damage_in:float = 1) -> void:
+func setup(team_in:Constants.TEAMS, pos :Vector2, dir: Vector2, speed:float,damage_function:Callable) -> void:
 	team = team_in
 	# normalized make it a vector of length 1
 	_direction = dir.normalized() * speed
 	global_position = pos
-	damage = damage_in
+	_damage_function = damage_function
 	velocity = dir.normalized() * speed
 
 

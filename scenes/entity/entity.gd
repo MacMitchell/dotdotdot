@@ -44,6 +44,6 @@ func die()->void:
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group(Constants.HURT_BOX_GROUP):
-		_health -= area.damage
-		if _health < 0:
+		_health -= area.get_damage(self)
+		if _health <= 0:
 			die()

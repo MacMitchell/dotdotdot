@@ -38,14 +38,13 @@ func set_masks()->void:
 func die()->void:
 	spawn_lots()
 	remove_from_group(Constants.ENEMY_GROUP)
-	Signalub.emit_enemy_died(global_position)
+	#Signalub.emit_enemy_died(global_position)
 	Signalub.emit_add_nav_tile(_tile_x,_tile_y,grid_width,grid_height)
 	queue_free() 
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group(Constants.HURT_BOX_GROUP):
-		print("building is hurting")
-		_health -= area.damage
+		_health -= area.get_damage(self)
 		if _health < 0:
 			die()
 

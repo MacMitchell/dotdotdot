@@ -1,13 +1,19 @@
 class_name HurtBox extends Area2D
 
 
-@export var damage:float  = 1;
+@export var damage:float  = 1
 @export var team:Constants.TEAMS 
+
+var _damage_function:Callable   = func(target:Node): return damage
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("HURT_BOX_GROUP")
 	
+
+func get_damage(target:Node)->float:
+	return _damage_function.call(target)
+
 func set_masks()->void:
 	#removed since it was causing enamies to try to attack each other. Sets to be on the hitbox layer
 	#set_collision_layer_value(Constants.HIT_BOX_MASKS[team],true)
@@ -27,6 +33,3 @@ func activate(status:bool)->void:
 		process_mode = Node.PROCESS_MODE_DISABLED
 	else:
 		process_mode = Node.PROCESS_MODE_INHERIT
-
-func get_damage() -> float:
-	return damage

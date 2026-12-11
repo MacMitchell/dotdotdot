@@ -14,8 +14,8 @@ func attack(target:Vector2)->void:
 		right_target = (target - _parent.global_position).rotated(tot_rotation)
 		left_target = (target - _parent.global_position).rotated(-tot_rotation)
 		await get_tree().create_timer(spread_speed).timeout
-		Signalub.emit_spawn_bullet(team,_parent.global_position,left_target,bullet_speed,damage)
-		Signalub.emit_spawn_bullet(team,_parent.global_position,right_target,bullet_speed,damage)
+		Signalub.emit_spawn_bullet(team,_parent.global_position,left_target,bullet_speed,get_calculated_damage)
+		Signalub.emit_spawn_bullet(team,_parent.global_position,right_target,bullet_speed,get_calculated_damage)
 		tot_rotation += rotation_step
 		shots_fired+= 1
 	emit_attack_finished()

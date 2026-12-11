@@ -6,5 +6,6 @@
 [node name="BigMissle" instance=ExtResource("1_nfnwj")]
 script = ExtResource("2_mnoxc")
 launch_time = 1.0
+damage = 10.0
 cooldown = 2.0
 weapon_name = "Big Missle"

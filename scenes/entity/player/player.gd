@@ -9,6 +9,7 @@ const SIMPLE_SHOOT = preload("res://scenes/weapon/simple_shoot/simple_shoot.tscn
 const BIG_MISSLE = preload("uid://cmc5hntvnrv1k")
 const TELEPORT = preload("uid://q1p78vyw5uxg")
 const TELEPORT_ATTACK = preload("uid://bvhjkkiu2dclv")
+const WEAPON_BUFF = preload("uid://bpc0gvu72ib3a")
 
 const SPEED = 300.0
 
@@ -74,13 +75,16 @@ func dash()->void:
 	dash_force.setup(2000,get_input_direction().angle(),10000,self)
 	add_force(dash_force)
 
-
 func teleport(pos:Vector2)->void:
 	global_position= _level.get_closest_cord_in_map(pos)
 
 func start_weapon_pickup(weapon_to_add:Weapon)->void:
 	Signalub.emit_player_select_ability_slot(weapon_to_add)
 	weapon_holder.enable_weapon_pickup(weapon_to_add)
+
+func start_weapon_buff_pickup(buff_to_add:WeaponBuff)->void:
+	weapon_holder.add_weapon_buff(buff_to_add)
+
 
 func interact()->void:
 	var overlap = hit_box.get_overlapping_areas()
@@ -107,5 +111,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact"):
 		interact()
 	if Input.is_action_just_pressed("test"):
-		Signalub.emit_spawn_weapon_pickup(JAB.instantiate(),Vector2.ZERO)
+		#Signalub.emit_spawn_weapon_pickup(JAB.instantiate(),Vector2.ZERO)
+		
+		var test_buff:WeaponBuff = WEAPON_BUFF.instantiate()
+		test_buff._damage_mult = 100
+		Signalub.emit_spawn_weapon_buff_pickup(test_buff, global_position)
+		
+		weapon_holder.add_follower()
 	

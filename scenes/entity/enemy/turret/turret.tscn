@@ -16,7 +16,7 @@ radius = 629.0286
 height = 42
 
 [node name="Turret" instance=ExtResource("1_n13tk")]
-collision_layer = 0
+collision_layer = 1024
 script = ExtResource("2_iyck7")
 angular_speed = 1.5707963267948966
 detect_range = 630.0

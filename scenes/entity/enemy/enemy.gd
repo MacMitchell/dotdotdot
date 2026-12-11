@@ -7,12 +7,13 @@ var _currently_attacking:bool = false
 func _ready() -> void:
 	super._ready()
 	add_to_group(Constants.ENEMY_GROUP)
+	add_to_group(Constants.TARGETABLE_ENEMY)
 
 
 func die()->void:
 	remove_from_group(Constants.ENEMY_GROUP)
 	super.die()
-	Signalub.emit_enemy_died(global_position)
+	Signalub.emit_enemy_died(self)
 
 
 

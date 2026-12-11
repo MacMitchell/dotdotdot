@@ -5,7 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://5qqkf7i3ibas" path="res://scenes/effects/attack_notifier/attack_notifier.tscn" id="3_kc5l0"]
 
 [node name="Enemy" instance=ExtResource("1_85lri")]
+collision_layer = 1025
 script = ExtResource("2_0mm2l")
+max_health = null
+speed = null
 
 [node name="HitBox" parent="." index="1"]
 collision_layer = 136
