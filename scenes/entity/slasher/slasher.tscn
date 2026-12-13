@@ -24,7 +24,7 @@ radius = 73.0069
 [node name="Slasher" instance=ExtResource("1_vh86u")]
 collision_layer = 0
 script = ExtResource("2_qxisp")
-max_health = 5.0
+max_health = 6.0
 speed = 100.0
 
 [node name="MovementCollisionShape" parent="." index="0"]

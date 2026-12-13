@@ -31,7 +31,7 @@ signal enemy_died(enemy:Enemy)
 
 #level manager
 signal enemy_cleared()
-
+signal request_artifact_spawn(pos:Vector2)
 
 
 func emit_player_weapon_equip(weapon:Weapon, slot:int)->void:
@@ -82,3 +82,6 @@ func emit_enemy_died(enemy:Enemy)->void:
 
 func emit_enemy_cleared()->void:
 	enemy_cleared.emit()
+
+func emit_request_artifact_spawn(pos:Vector2)->void:
+	request_artifact_spawn.emit(pos)

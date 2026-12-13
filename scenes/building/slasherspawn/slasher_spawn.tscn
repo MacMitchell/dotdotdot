@@ -18,8 +18,6 @@ height = 200
 [node name="SlasherSpawn" instance=ExtResource("1_414c6")]
 position = Vector2(100, 100)
 script = ExtResource("2_jr26d")
-grid_width = 2
-grid_height = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0"]
 visible = false

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ArtifactStore" load_steps=4 format=3 uid="uid://n1ljy7cvljdh"]
+
+[ext_resource type="Script" uid="uid://dtilpnc7bgmwo" path="res://resources/Artifacts/Artifact.gd" id="1_eabev"]
+[ext_resource type="Script" uid="uid://dd65efjpaet1j" path="res://resources/Artifact_stores/Artifact_Store.gd" id="2_i17g1"]
+[ext_resource type="Resource" uid="uid://eljvsv0bs4dc" path="res://resources/Artifacts/FinishThem.tres" id="2_meos5"]
+
+[resource]
+script = ExtResource("2_i17g1")
+artifacts = Array[ExtResource("1_eabev")]([ExtResource("2_meos5")])
+metadata/_custom_type_script = "uid://dd65efjpaet1j"

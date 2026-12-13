@@ -26,6 +26,7 @@ func get_force_vector(delta:float)->Vector2:
 	
 func _ready() -> void:
 	_health = max_health
+	EntityUtils.add_to_entity_basics_group(self)
 
 	
 func get_level()->Level:

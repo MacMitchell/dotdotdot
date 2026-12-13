@@ -17,6 +17,7 @@ var _tile_x:int
 var _tile_y:int 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	EntityUtils.add_to_entity_basics_group(self)
 	_health = max_health
 	set_masks()
 	if Constants.TEAMS.ENEMY == team:
@@ -36,7 +37,7 @@ func set_masks()->void:
 	hitbox.set_collision_mask_value(Constants.MY_HIT_BOX_MASK[team],true)
 
 func die()->void:
-	spawn_lots()
+	#spawn_lots()
 	remove_from_group(Constants.ENEMY_GROUP)
 	#Signalub.emit_enemy_died(global_position)
 	Signalub.emit_add_nav_tile(_tile_x,_tile_y,grid_width,grid_height)
@@ -47,17 +48,3 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		_health -= area.get_damage(self)
 		if _health < 0:
 			die()
-
-
-func spawn_lots()->void:
-	for i in range(_spawn_lots_amount):
-		marker_rotation.rotate(randf_range(0,PI))
-		spawn_slasher()
-		
-func spawn_slasher()->void:
-	Signalub.emit_spawn_slasher(spawn_marker.global_position)
-
-
-
-func _on_spawn_timer_timeout() -> void:
-	spawn_slasher()

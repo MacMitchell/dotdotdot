@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dks6cmhtgvqr8"]
+
+[ext_resource type="PackedScene" uid="uid://bpc0gvu72ib3a" path="res://scenes/weapon/weapon_buff/weapon_buff.tscn" id="1_r5n3v"]
+[ext_resource type="Script" uid="uid://dmcaw7ttoe26" path="res://scenes/weapon/weapon_buff/Finsh_them/finish_them.gd" id="2_6fcty"]
+
+[node name="FinishThem" instance=ExtResource("1_r5n3v")]
+script = ExtResource("2_6fcty")
+damage_threshold = 0.3
+execute_mult = 1.3

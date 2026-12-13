@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Artifact" load_steps=2 format=3 uid="uid://eljvsv0bs4dc"]
+
+[ext_resource type="Script" uid="uid://dtilpnc7bgmwo" path="res://resources/Artifacts/Artifact.gd" id="1_khwhr"]
+
+[resource]
+script = ExtResource("1_khwhr")
+name = "Finish Them"
+description = "Increase damage to low health enemies"
+type = 1
+key = "FinishThem"
+metadata/_custom_type_script = "uid://dtilpnc7bgmwo"

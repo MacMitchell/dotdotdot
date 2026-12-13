@@ -12,3 +12,10 @@ func get_level()->Level:
 
 func find_interactable(i)->bool:
 	return i.is_in_group(Constants.INTERACTABLE_GROUP)
+
+
+func add_to_entity_basics_group(groupee:Node)->void:
+	assert("_health" in groupee, "basic entity requires '_health'")
+	assert("max_health" in groupee, "basic entity requires 'max_health")
+	groupee.add_to_group(Constants.HAS_ENTITY_BASICS)
+	

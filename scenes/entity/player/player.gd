@@ -116,9 +116,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("test"):
 		#Signalub.emit_spawn_weapon_pickup(JAB.instantiate(),Vector2.ZERO)
 		
-		var test_buff:WeaponBuff = WEAPON_BUFF.instantiate()
-		test_buff._damage_mult = 100
-		Signalub.emit_spawn_weapon_buff_pickup(test_buff, global_position)
+		#var test_buff:WeaponBuff = WEAPON_BUFF.instantiate()
+		#test_buff._damage_mult = 100
+		#Signalub.emit_spawn_weapon_buff_pickup(test_buff, global_position)
 		
-		weapon_holder.add_follower()
+		Signalub.emit_request_artifact_spawn(global_position)
+		
+		#weapon_holder.add_follower()
 	

@@ -51,9 +51,10 @@ func get_calculated_damage(target:Node)->float:
 	var damage_mult:float = 1;
 	var damage_add:float = 0;
 	for buff:WeaponBuff in  _buffs :
-		damage_mult *= buff.get_damage_mult(target)
-		damage_add += buff.get_damage_buff(target)
-	return  (damage + damage_add) * damage_mult 
+		damage_mult *= buff.get_damage_mult.call(target)
+		damage_add += buff.get_damage_buff.call(target)
+	var total_damage = (damage + damage_add) * damage_mult 
+	return  total_damage
 		
 		
 func get_damage()->float:
